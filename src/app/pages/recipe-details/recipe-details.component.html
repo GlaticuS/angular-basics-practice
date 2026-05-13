@@ -1,0 +1,53 @@
+@if (recipe(); as selectedRecipe) {
+  <article class="details">
+    <img [src]="selectedRecipe.image" [alt]="selectedRecipe.name">
+
+    <div class="details__content">
+      <a routerLink="/recipes" class="back-link">← Все рецепты</a>
+      <p class="eyebrow">{{ selectedRecipe.category }}</p>
+      <h1>{{ selectedRecipe.name }}</h1>
+      <p class="description">{{ selectedRecipe.description }}</p>
+
+      <dl class="facts">
+        <div>
+          <dt>Время</dt>
+          <dd>{{ selectedRecipe.cookingTimeMinutes | prepTime }}</dd>
+        </div>
+        <div>
+          <dt>Порции</dt>
+          <dd>{{ selectedRecipe.servings }}</dd>
+        </div>
+        <div>
+          <dt>Сложность</dt>
+          <dd>{{ selectedRecipe.difficulty }}</dd>
+        </div>
+      </dl>
+
+      <app-tag-list [tags]="selectedRecipe.tags"></app-tag-list>
+
+      <section>
+        <h2>Ингредиенты</h2>
+        <ul>
+          @for (ingredient of selectedRecipe.ingredients; track ingredient) {
+            <li>{{ ingredient }}</li>
+          }
+        </ul>
+      </section>
+
+      <section>
+        <h2>Шаги приготовления</h2>
+        <ol>
+          @for (step of selectedRecipe.steps; track step) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+      </section>
+    </div>
+  </article>
+} @else {
+  <section class="not-found-recipe">
+    <h1>Рецепт не найден</h1>
+    <p>Такого рецепта пока нет в книге.</p>
+    <a routerLink="/recipes">Вернуться к каталогу</a>
+  </section>
+}

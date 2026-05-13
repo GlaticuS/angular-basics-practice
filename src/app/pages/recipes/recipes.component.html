@@ -1,0 +1,50 @@
+<section class="recipes-page">
+  <div class="page-title">
+    <p class="eyebrow">каталог</p>
+    <h1>Рецепты</h1>
+    <p>Используйте фильтры, чтобы быстрее найти подходящее блюдо или напиток.</p>
+  </div>
+
+  <form class="filters" aria-label="Фильтры рецептов">
+    <label>
+      Название
+      <input name="search" type="search" [(ngModel)]="search" placeholder="Например, паста">
+    </label>
+
+    <label>
+      Категория
+      <select name="category" [(ngModel)]="category">
+        <option value="все">Все категории</option>
+        @for (categoryOption of categories; track categoryOption) {
+          <option [value]="categoryOption">{{ categoryOption }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      До {{ maxTime }} минут
+      <input name="maxTime" type="range" min="5" [max]="maxCookingTime" step="5" [(ngModel)]="maxTime">
+    </label>
+  </form>
+
+  @if (selectedFavorite(); as favorite) {
+    <p class="favorite-note">Вы отметили рецепт «{{ favorite }}».</p>
+  }
+
+  @if (filteredRecipes; as recipes) {
+    <p class="result-count">Найдено рецептов: {{ recipes.length }}</p>
+
+    @if (recipes.length > 0) {
+      <div class="cards-grid">
+        @for (recipe of recipes; track recipe.id) {
+          <app-recipe-card [recipe]="recipe" (favoriteChanged)="saveFavorite($event)"></app-recipe-card>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <h2>Ничего не найдено</h2>
+        <p>Попробуйте выбрать другую категорию, увеличить время или изменить запрос.</p>
+      </div>
+    }
+  }
+</section>

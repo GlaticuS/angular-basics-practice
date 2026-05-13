@@ -1,0 +1,36 @@
+.about-page {
+  margin: 0 auto;
+  max-width: 960px;
+  padding: 48px 18px 0;
+}
+
+.about-page h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  margin: 0 0 16px;
+}
+
+.about-page > p:not(.eyebrow) {
+  color: #624837;
+  font-size: 1.15rem;
+}
+
+.eyebrow {
+  color: #b45a1f;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.features {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 30px;
+}
+
+.features article {
+  background: #fff8ee;
+  border: 1px solid #efd7bd;
+  border-radius: 24px;
+  padding: 22px;
+}

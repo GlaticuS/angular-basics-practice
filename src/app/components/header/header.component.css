@@ -1,0 +1,46 @@
+.site-header {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid #f0dfce;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  padding: 18px clamp(18px, 5vw, 72px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  align-items: center;
+  color: #2e2118;
+  display: inline-flex;
+  font-size: 1.2rem;
+  font-weight: 800;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo__icon {
+  font-size: 1.8rem;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.navigation a {
+  border-radius: 999px;
+  color: #624837;
+  font-weight: 700;
+  padding: 10px 14px;
+  text-decoration: none;
+}
+
+.navigation a.active,
+.navigation a:hover {
+  background: #ffe7c7;
+  color: #8a3b12;
+}

@@ -1,0 +1,72 @@
+.hero {
+  background: linear-gradient(135deg, #fff2df 0%, #ffe0b7 100%);
+  border-radius: 32px;
+  margin: 32px auto;
+  max-width: 1120px;
+  padding: clamp(32px, 7vw, 84px);
+}
+
+.hero h1 {
+  color: #2f231a;
+  font-size: clamp(2.2rem, 6vw, 4.7rem);
+  line-height: 1;
+  margin: 0 0 20px;
+  max-width: 820px;
+}
+
+.hero p:not(.eyebrow) {
+  color: #674b39;
+  font-size: 1.15rem;
+  max-width: 650px;
+}
+
+.hero__button {
+  background: #8a3b12;
+  border-radius: 999px;
+  color: #fff;
+  display: inline-flex;
+  font-weight: 800;
+  margin-top: 18px;
+  padding: 14px 22px;
+  text-decoration: none;
+}
+
+.section {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 0 18px;
+}
+
+.section__heading {
+  align-items: end;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.section__heading h2 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.eyebrow {
+  color: #b45a1f;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.favorite-message {
+  background: #e9ffe8;
+  border-radius: 16px;
+  color: #1f6b20;
+  font-weight: 800;
+  padding: 12px 16px;
+}
+
+.cards-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
