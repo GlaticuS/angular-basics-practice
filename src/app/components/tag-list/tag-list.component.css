@@ -1,0 +1,17 @@
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tags li {
+  background: #fff0d8;
+  border-radius: 999px;
+  color: #8a3b12;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 10px;
+}

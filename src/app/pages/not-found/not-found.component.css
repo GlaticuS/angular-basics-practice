@@ -1,0 +1,23 @@
+.not-found {
+  margin: 64px auto;
+  max-width: 720px;
+  padding: 0 18px;
+  text-align: center;
+}
+
+.not-found p {
+  color: #b45a1f;
+  font-size: 5rem;
+  font-weight: 900;
+  margin: 0;
+}
+
+.not-found a {
+  background: #8a3b12;
+  border-radius: 999px;
+  color: #fff;
+  display: inline-flex;
+  font-weight: 800;
+  padding: 12px 18px;
+  text-decoration: none;
+}
