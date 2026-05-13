@@ -1,0 +1,20 @@
+<article class="recipe-card" appHighlightOnHover [highlightColor]="'#fff8e8'">
+  <img class="recipe-card__image" [src]="recipe().image" [alt]="recipe().name" loading="lazy">
+
+  <div class="recipe-card__content">
+    <div class="recipe-card__meta">
+      <span>{{ recipe().category }}</span>
+      <span>{{ recipe().cookingTimeMinutes | prepTime }}</span>
+    </div>
+
+    <h3>{{ recipe().name }}</h3>
+    <p>{{ recipe().description }}</p>
+
+    <app-tag-list [tags]="recipe().tags"></app-tag-list>
+
+    <div class="recipe-card__actions">
+      <a [routerLink]="['/recipes', recipe().id]">Смотреть рецепт</a>
+      <button type="button" (click)="markFavorite()">В избранное</button>
+    </div>
+  </div>
+</article>

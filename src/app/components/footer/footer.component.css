@@ -1,0 +1,7 @@
+.site-footer {
+  background: #2f231a;
+  color: #fff7ed;
+  margin-top: 48px;
+  padding: 24px clamp(18px, 5vw, 72px);
+  text-align: center;
+}

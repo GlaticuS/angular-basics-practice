@@ -1,0 +1,26 @@
+<section class="hero">
+  <div>
+    <p class="eyebrow">простые идеи на каждый день</p>
+    <h1>Соберите любимые рецепты в одном удобном SPA-приложении</h1>
+    <p>Фильтруйте блюда по категории, времени приготовления и названию, а затем открывайте подробную инструкцию.</p>
+    <a routerLink="/recipes" class="hero__button">Перейти к рецептам</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__heading">
+    <div>
+      <p class="eyebrow">выбор редакции</p>
+      <h2>Популярные рецепты</h2>
+    </div>
+    @if (lastFavorite) {
+      <p class="favorite-message">Добавлено в избранное: {{ lastFavorite }}</p>
+    }
+  </div>
+
+  <div class="cards-grid">
+    @for (recipe of featuredRecipes; track recipe.id) {
+      <app-recipe-card [recipe]="recipe" (favoriteChanged)="handleFavorite($event)"></app-recipe-card>
+    }
+  </div>
+</section>
