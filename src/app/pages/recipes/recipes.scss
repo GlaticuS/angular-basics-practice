@@ -1,0 +1,70 @@
+.recipes-page {
+  padding: 2.5rem 0;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  &__title {
+    font-size: 2rem;
+    color: #1b4332;
+    margin: 0 0 1.5rem;
+  }
+
+  &__count {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0 0 1rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  &__empty {
+    text-align: center;
+    padding: 3rem;
+    color: #666;
+    p { margin: 0 0 1rem; font-size: 1.1rem; }
+  }
+}
+
+.filters {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  align-items: center;
+
+  &__input,
+  &__select {
+    padding: 0.6rem 0.9rem;
+    border: 1.5px solid #b7e4c7;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    background: #fff;
+    color: #333;
+    transition: border-color 0.2s;
+    &:focus { border-color: #2d6a4f; }
+  }
+
+  &__input { min-width: 220px; }
+  &__select { min-width: 180px; cursor: pointer; }
+
+  &__clear {
+    padding: 0.6rem 1rem;
+    background: #f8d7da;
+    color: #842029;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    &:hover { background: #f5c2c7; }
+  }
+}

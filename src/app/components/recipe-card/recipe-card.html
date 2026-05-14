@@ -1,0 +1,20 @@
+<article class="recipe-card" appHighlight (click)="onCardClick()">
+  <a [routerLink]="['/recipes', recipe().id]" class="recipe-card__image-link">
+    <img
+      [src]="recipe().image"
+      [alt]="recipe().name"
+      class="recipe-card__image"
+    />
+    <span class="recipe-card__category">{{ categoryLabels[recipe().category] }}</span>
+  </a>
+  <div class="recipe-card__body">
+    <h3 class="recipe-card__title">
+      <a [routerLink]="['/recipes', recipe().id]">{{ recipe().name }}</a>
+    </h3>
+    <p class="recipe-card__description">{{ recipe().description | truncate:100 }}</p>
+    <div class="recipe-card__footer">
+      <span class="recipe-card__time">⏱ {{ recipe().cookTime }} мин</span>
+      <a [routerLink]="['/recipes', recipe().id]" class="recipe-card__btn">Открыть →</a>
+    </div>
+  </div>
+</article>
