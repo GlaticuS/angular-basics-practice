@@ -1,0 +1,21 @@
+<section class="hero">
+  <div class="hero__content">
+    <h1 class="hero__title">Книга рецептов</h1>
+    <p class="hero__subtitle">Вкусные рецепты на каждый день — от супов до десертов и напитков</p>
+    <a routerLink="/recipes" class="hero__btn">Смотреть рецепты →</a>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="featured__container">
+    <h2 class="featured__title">Популярные рецепты</h2>
+    <div class="featured__grid">
+      @for (recipe of featured; track recipe.id) {
+        <app-recipe-card [recipe]="recipe" />
+      }
+    </div>
+    <div class="featured__action">
+      <a routerLink="/recipes" class="featured__link">Все рецепты →</a>
+    </div>
+  </div>
+</section>

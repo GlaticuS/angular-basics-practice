@@ -1,0 +1,36 @@
+<div class="recipes-page">
+  <div class="recipes-page__container">
+    <h1 class="recipes-page__title">Все рецепты</h1>
+
+    <div class="filters">
+      <input
+        class="filters__input"
+        type="text"
+        placeholder="Поиск по названию…"
+        [(ngModel)]="searchNameValue"
+      />
+      <select class="filters__select" [(ngModel)]="selectedCategoryValue">
+        @for (cat of categories; track cat.value) {
+          <option [value]="cat.value">{{ cat.label }}</option>
+        }
+      </select>
+      @if (searchNameValue || selectedCategoryValue) {
+        <button class="filters__clear" (click)="clearFilters()">✕ Сбросить</button>
+      }
+    </div>
+
+    @if (filtered().length > 0) {
+      <p class="recipes-page__count">Найдено: {{ filtered().length }}</p>
+      <div class="recipes-page__grid">
+        @for (recipe of filtered(); track recipe.id) {
+          <app-recipe-card [recipe]="recipe" />
+        }
+      </div>
+    } @else {
+      <div class="recipes-page__empty">
+        <p>Рецепты не найдены. Попробуйте изменить фильтры.</p>
+        <button class="filters__clear" (click)="clearFilters()">Сбросить фильтры</button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="detail">
+  <div class="detail__container">
+    <a routerLink="/recipes" class="detail__back">← Все рецепты</a>
+
+    @if (recipe(); as r) {
+      <div class="detail__hero">
+        <img [src]="r.image" [alt]="r.name" class="detail__image" />
+        <div class="detail__meta">
+          <span class="detail__category">{{ categoryLabels[r.category] }}</span>
+          <h1 class="detail__title">{{ r.name }}</h1>
+          <p class="detail__description">{{ r.description }}</p>
+          <div class="detail__info">
+            <div class="detail__info-item">
+              <span class="detail__info-label">Время готовки</span>
+              <span class="detail__info-value">{{ r.cookTime }} мин</span>
+            </div>
+            <div class="detail__info-item">
+              <span class="detail__info-label">Ингредиентов</span>
+              <span class="detail__info-value">{{ r.ingredients.length }}</span>
+            </div>
+            <div class="detail__info-item">
+              <span class="detail__info-label">Шагов</span>
+              <span class="detail__info-value">{{ r.steps.length }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail__body">
+        <section class="detail__section">
+          <h2 class="detail__section-title">Ингредиенты</h2>
+          <ul class="detail__ingredients">
+            @for (ingredient of r.ingredients; track $index) {
+              <li class="detail__ingredient">{{ ingredient }}</li>
+            }
+          </ul>
+        </section>
+
+        <section class="detail__section">
+          <h2 class="detail__section-title">Способ приготовления</h2>
+          <ol class="detail__steps">
+            @for (step of r.steps; track $index) {
+              <li class="detail__step">{{ step }}</li>
+            }
+          </ol>
+        </section>
+      </div>
+    } @else {
+      <div class="detail__not-found">
+        <p>Рецепт не найден.</p>
+        <a routerLink="/recipes" class="detail__back-btn">Вернуться к рецептам</a>
+      </div>
+    }
+  </div>
+</div>

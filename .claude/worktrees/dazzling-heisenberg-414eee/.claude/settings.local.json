@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Беличенко Василий\\\\IdeaProjects\\\\angular-basics-practice\\\\.claude\\\\worktrees\\\\dazzling-heisenberg-414eee\" -Recurse -Force | Select-Object FullName | ForEach-Object { $_.FullName.Replace\\(\"C:\\\\Users\\\\Беличенко Василий\\\\IdeaProjects\\\\angular-basics-practice\\\\.claude\\\\worktrees\\\\dazzling-heisenberg-414eee\", \".\"\\) } | Sort-Object)",
+      "Bash(find \"/c/Users/Беличенко Василий/IdeaProjects/angular-basics-practice\" -type f -not -path '*/.git/*' -not -path '*/.claude/*' 2>/dev/null | head -100)",
+      "PowerShell(npm install -g @angular/cli@21 2>&1)",
+      "Bash(npx @angular/cli@21 version)",
+      "Bash(npx @angular/cli@21 new recipe-book --routing=true --style=scss --skip-git=true --directory=. --force)",
+      "Read(//c/Users/Беличенко Василий/IdeaProjects/**)",
+      "Bash(npx @angular/cli@21 new recipe-book --routing=true --style=scss --skip-git=true)",
+      "Bash(npx @angular/cli@21 build)"
+    ]
+  }
+}
